@@ -40,3 +40,16 @@ export interface AnalysisReport {
   analysed_at: string
   duration_ms: number
 }
+export interface HistoryItem {
+  scan_id: string
+  created_at: string
+  url: string
+  domain: string
+  classification: Classification
+  score: number
+  reason: string
+}
+
+export interface HistoryDetail extends HistoryItem {
+  checks: CheckResult[]
+}

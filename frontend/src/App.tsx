@@ -1,5 +1,6 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
+import HistoryPage from './pages/HistoryPage'
 import HomePage from './pages/HomePage'
 import PreviewPage from './pages/PreviewPage'
 import ResultPage from './pages/ResultPage'
@@ -16,6 +17,7 @@ export default function App() {
             <Route path="/scan" element={<ScanPage />} />
             <Route path="/preview" element={<PreviewPage />} />
             <Route path="/result" element={<ResultPage />} />
+            <Route path="/history" element={<HistoryPage />} />
             <Route path="*" element={<HomePage />} />
           </Route>
         </Routes>

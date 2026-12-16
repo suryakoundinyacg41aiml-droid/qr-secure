@@ -6,6 +6,7 @@ import type { AnalysisReport } from '../api/types'
 import CheckList from '../components/CheckList'
 import VerdictCard from '../components/VerdictCard'
 import { useScan } from '../state/ScanContext'
+import IntelPanel from '../components/IntelPanel'
 
 function ProceedPanel({ report }: { report: AnalysisReport }) {
   const [ack, setAck] = useState(false)
@@ -103,6 +104,7 @@ export default function ResultPage() {
       {status === 'done' && report && (
         <div className="space-y-6">
           <VerdictCard report={report} />
+          <IntelPanel report={report} />
           <section className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
             <h2 className="text-sm text-slate-400">Destination</h2>
             <p className="mt-1 break-all font-mono text-sm">{report.url.normalised}</p>

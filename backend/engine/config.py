@@ -14,6 +14,10 @@ WEIGHTS: dict[str, int] = {
     "port": 5,
     "shortener": 15,
     "brand": 35,
+    "tls_invalid": 20,
+    "dns_failure": 20,
+    "private_ip": 25,
+    "intel_match": 100,
 }
 
 LOW_RISK_MAX_SCORE = 20  # score must be strictly below this for "low risk"
