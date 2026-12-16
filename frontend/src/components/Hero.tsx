@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { QrCode, ScanLine, Upload, CheckCircle2, AlertTriangle, XOctagon } from 'lucide-react'
 import StatusBadge from './StatusBadge'
 
@@ -20,22 +21,13 @@ export default function Hero() {
           and shows a clear security verdict before you decide whether to continue.
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <button
-            type="button"
-            disabled
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-500 px-5 py-3 font-semibold text-slate-950 disabled:cursor-not-allowed disabled:opacity-60"
-          >
+          <Link to="/scan" className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-500 px-5 py-3 font-semibold text-slate-950 hover:bg-emerald-400">
             <ScanLine className="h-5 w-5" aria-hidden="true" /> Scan QR Code
-          </button>
-          <button
-            type="button"
-            disabled
-            className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-600 px-5 py-3 font-semibold text-slate-100 disabled:cursor-not-allowed disabled:opacity-60"
-          >
+          </Link>
+          <Link to="/scan?mode=upload" className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-600 px-5 py-3 font-semibold text-slate-100 hover:bg-slate-800">
             <Upload className="h-5 w-5" aria-hidden="true" /> Upload QR Image
-          </button>
+          </Link>
         </div>
-        <p className="mt-3 text-xs text-slate-400">Scanner and upload are enabled in the next development phase.</p>
       </div>
 
       <div className="rounded-2xl border border-slate-800 bg-slate-900 p-6">
