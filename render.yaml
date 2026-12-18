@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: qr-secure-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: QRS_ENABLE_TLS_CHECK
+        value: "true"
+      - key: QRS_REQUIRE_INTEL_FOR_LOW_RISK
+        value: "true"
+      - key: QRS_CORS_ORIGINS
+        sync: false
+      - key: QRS_ABUSECH_AUTH_KEY
+        sync: false
+      - key: QRS_SAFE_BROWSING_API_KEY
+        sync: false

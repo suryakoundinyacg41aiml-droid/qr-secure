@@ -15,6 +15,7 @@ function ProceedPanel({ report }: { report: AnalysisReport }) {
     return (
       <div className="rounded-xl border border-red-500/40 bg-red-500/10 p-4">
         <p className="text-sm text-red-100"><strong>Navigation blocked.</strong> {report.recommendation}</p>
+        <p className="mt-2 text-xs text-slate-400">If the server has been idle, the first check can take up to a minute while it wakes up.</p>
         <Link to="/" className="mt-4 block rounded-lg bg-slate-100 px-5 py-3 text-center font-semibold text-slate-950">
           Close and stay protected
         </Link>
