@@ -12,7 +12,7 @@ WEIGHTS: dict[str, int] = {
     "long_url": 5,
     "encoding": 10,
     "port": 5,
-    "shortener": 15,
+    "shortener": 20,
     "brand": 35,
     "tls_invalid": 20,
     "dns_failure": 20,
