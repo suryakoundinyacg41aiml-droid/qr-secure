@@ -1,3 +1,5 @@
 node_modules
 backend/data/feeds/*.txt
 !backend/data/feeds/demo_blocklist.txt
+
+backend/data/*.db*
