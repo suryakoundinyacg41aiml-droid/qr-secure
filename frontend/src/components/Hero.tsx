@@ -1,52 +1,36 @@
 import { Link } from 'react-router-dom'
-import { QrCode, ScanLine, Upload, CheckCircle2, AlertTriangle, XOctagon } from 'lucide-react'
+import { QrCode, ScanLine, Upload } from 'lucide-react'
 import StatusBadge from './StatusBadge'
 
-const VERDICTS = [
-  { icon: CheckCircle2, label: 'Low risk', color: 'text-emerald-400 border-emerald-500/40' },
-  { icon: AlertTriangle, label: 'Suspicious / unverified', color: 'text-amber-400 border-amber-500/40' },
-  { icon: XOctagon, label: 'Malicious – blocked', color: 'text-red-400 border-red-500/40' },
+const CORNERS = [
+  'left-0 top-0 border-l-4 border-t-4 rounded-tl-2xl',
+  'right-0 top-0 border-r-4 border-t-4 rounded-tr-2xl',
+  'bottom-0 left-0 border-b-4 border-l-4 rounded-bl-2xl',
+  'bottom-0 right-0 border-b-4 border-r-4 rounded-br-2xl',
 ]
 
 export default function Hero() {
   return (
-    <section id="top" className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-2 md:items-center md:py-20">
-      <div>
-        <StatusBadge />
-        <h1 className="mt-5 text-3xl font-bold leading-tight sm:text-5xl">
-          Scan QR codes. Check links. Decide safely. <span className="text-emerald-400">blindly</span>.
-        </h1>
-        <p className="mt-4 max-w-xl text-slate-300">
-          QR Secure decodes a QR code on your device, checks the hidden link for phishing signals,
-          and shows a clear security verdict before you decide whether to continue.
-        </p>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <Link to="/scan" className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-500 px-5 py-3 font-semibold text-slate-950 hover:bg-emerald-400">
-            <ScanLine className="h-5 w-5" aria-hidden="true" /> Scan QR Code
-          </Link>
-          <Link to="/scan?mode=upload" className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-600 px-5 py-3 font-semibold text-slate-100 hover:bg-slate-800">
-            <Upload className="h-5 w-5" aria-hidden="true" /> Upload QR Image
-          </Link>
-        </div>
-      </div>
+    <section id="top" className="mx-auto max-w-xl px-4 py-10 text-center">
+      <StatusBadge />
+      <h1 className="mt-3 text-2xl font-bold sm:text-3xl">Scan QR codes. Check links. Decide safely.</h1>
 
-      <div className="rounded-2xl border border-slate-800 bg-slate-900 p-6">
-        <div className="flex items-center gap-3">
-          <QrCode className="h-10 w-10 text-slate-300" aria-hidden="true" />
-          <div className="min-w-0 text-sm">
-            <p className="text-slate-400">Decoded destination</p>
-            <p className="truncate font-mono text-slate-200">https://example.com/login</p>
-          </div>
-        </div>
-        <ul className="mt-5 space-y-3">
-          {VERDICTS.map(({ icon: Icon, label, color }) => (
-            <li key={label} className={`flex items-center gap-3 rounded-lg border px-4 py-3 text-sm ${color}`}>
-              <Icon className="h-5 w-5" aria-hidden="true" /> {label}
-            </li>
-          ))}
-        </ul>
-        <p className="mt-4 text-xs text-slate-400">Illustration of the three possible outcomes.</p>
+      <Link to="/scan" aria-label="Open scanner" className="relative mx-auto mt-8 flex h-56 w-56 items-center justify-center">
+        {CORNERS.map((c) => (
+          <span key={c} className={`absolute h-10 w-10 border-emerald-500 ${c}`} aria-hidden="true" />
+        ))}
+        <QrCode className="h-28 w-28 text-slate-200" aria-hidden="true" />
+      </Link>
+
+      <div className="mt-8 flex flex-col gap-3">
+        <Link to="/scan" className="inline-flex items-center justify-center gap-2 rounded-full bg-emerald-500 px-5 py-3 font-semibold text-slate-950">
+          <ScanLine className="h-5 w-5" aria-hidden="true" /> Scan QR code
+        </Link>
+        <Link to="/scan?mode=upload" className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-700 bg-slate-900 px-5 py-3 font-semibold">
+          <Upload className="h-5 w-5" aria-hidden="true" /> Upload QR image
+        </Link>
       </div>
+      <p className="mt-4 text-sm text-slate-400">QR images are decoded on your device. Only the decoded link is sent for checking.</p>
     </section>
   )
 }
