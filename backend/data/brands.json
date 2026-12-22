@@ -1,12 +1,12 @@
 {
   "brands": [
-    { "display": "Google", "names": ["google"], "domains": ["google.com", "google.co.in"] },
+    { "display": "Google", "names": ["google"], "domains": ["google.com", "google.co.in", "google-analytics.com", "adtrafficquality.google"] },    
     { "display": "PayPal", "names": ["paypal"], "domains": ["paypal.com", "paypal.me"] },
-    { "display": "Amazon", "names": ["amazon"], "domains": ["amazon.com", "amazon.in"] },
-    { "display": "Microsoft", "names": ["microsoft"], "domains": ["microsoft.com", "live.com", "office.com", "microsoftonline.com"] },
-    { "display": "Apple", "names": ["apple", "icloud"], "domains": ["apple.com", "icloud.com"] },
+    { "display": "Amazon", "names": ["amazon"], "domains": ["amazon.com", "amazon.in", "amazon.dev", "amazon-adsystem.com"] },    
+    { "display": "Microsoft", "names": ["microsoft"], "domains": ["microsoft.com", "live.com", "office.com", "microsoftonline.com", "cloud.microsoft", "static.microsoft"] },
+    { "display": "Apple", "names": ["apple", "icloud"], "domains": ["apple.com", "icloud.com", "apple-dns.net", "cdn-apple.com"] },
     { "display": "Facebook", "names": ["facebook"], "domains": ["facebook.com", "fb.com"] },
-    { "display": "Instagram", "names": ["instagram"], "domains": ["instagram.com"] },
+    { "display": "Instagram", "names": ["instagram"], "domains": ["instagram.com", "cdninstagram.com"] },    
     { "display": "WhatsApp", "names": ["whatsapp"], "domains": ["whatsapp.com", "whatsapp.net"] },
     { "display": "Netflix", "names": ["netflix"], "domains": ["netflix.com"] },
     { "display": "GitHub", "names": ["github"], "domains": ["github.com"] },

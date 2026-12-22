@@ -4,24 +4,24 @@ Samples evaluated: 685 (skipped as invalid: 0)
 
 | Metric | Value |
 |---|---|
-| Precision | 94.9% |
-| Recall | 76.1% |
-| False-positive rate | 3.5% |
-| F1 | 84.5% |
-| Accuracy | 87.0% |
+| Precision | 97.9% |
+| Recall | 60.1% |
+| False-positive rate | 1.1% |
+| F1 | 74.5% |
+| Accuracy | 80.9% |
 
 | Confusion | Predicted flagged | Predicted low risk |
 |---|---|---|
-| Actually should flag | TP = 242 | FN = 76 |
-| Actually legitimate | FP = 13 | TN = 354 |
+| Actually should flag | TP = 191 | FN = 127 |
+| Actually legitimate | FP = 4 | TN = 363 |
 
 ## Per category (correct / total)
 
 | Category | Correct | Total | Rate |
 |---|---|---|---|
 | legit | 67 | 67 | 100.0% |
-| legit_tranco | 287 | 300 | 95.7% |
-| openphish_sample | 124 | 200 | 62.0% |
+| legit_tranco | 296 | 300 | 98.7% |
+| openphish_sample | 73 | 200 | 36.5% |
 | shortener | 15 | 15 | 100.0% |
 | synthetic_credentials | 15 | 15 | 100.0% |
 | synthetic_ip | 15 | 15 | 100.0% |
@@ -30,50 +30,42 @@ Samples evaluated: 685 (skipped as invalid: 0)
 
 ## Analysis time (per link, engine only)
 
-mean 0.1 ms · p50 0.06 ms · p95 0.12 ms · max 22.22 ms
+mean 0.07 ms · p50 0.05 ms · p95 0.06 ms · max 13.43 ms
 
 ## Signals raised
 
 | Signal | On should-flag links | On legitimate links |
 |---|---|---|
-| brand | 88 | 10 |
+| brand | 84 | 1 |
 | credentials | 15 | 0 |
 | ip_host | 15 | 0 |
-| keywords | 63 | 1 |
+| keywords | 64 | 1 |
+| long_url | 1 | 0 |
 | punycode | 10 | 0 |
-| risky_tld | 36 | 0 |
-| scheme | 136 | 0 |
+| risky_tld | 35 | 0 |
+| scheme | 85 | 0 |
 | shortener | 15 | 3 |
-| subdomains | 3 | 0 |
+| subdomains | 4 | 0 |
 
 ## False alarms (first 15)
-- https://cloud.microsoft/
-- https://apple-dns.net/
 - https://goo.gl/
-- https://cdninstagram.com/
 - https://bit.ly/
-- https://amazon.dev/
 - https://github.io/
-- https://static.microsoft/
-- https://amazon-adsystem.com/
-- https://google-analytics.com/
-- https://adtrafficquality.google/
 - https://t.co/
-- https://cdn-apple.com/
 
 ## Missed (first 15)
-- https://dlcksqxcw-8l7g9del-nbg3hxpz-ri69ibbj.pages.dev/
-- https://learn-chrome-meta-x.pages.dev/
-- https://sharemyhtml.com/p/4BhZmxmLXE?email=falixz@87804e857ed58368bf88100264024a2040d0.com
-- https://9blvmz0qk710344-00g2awf7q715h5t-22ta75l09zao3k-06213667854.pages.dev/send_appeal_request
-- https://www.joyfulkids.org.uk/ppppppueueuoueoiiuoeuoioui.html
-- https://orbitdreamer.mobiletierphysiotherapie-lualhati.de/
-- https://www.pemenangshopee8.blogspot.com/
-- https://w398rmj3-8830101931-g62oscrf-frw52ijs.pages.dev/
-- https://taupe-stardust-fc7d80.netlify.app/
-- https://1stsaviourfinance.uk/feder.php
-- https://support-wallet-ledger-live-logincdn.vercel.app/
-- https://bncs.co.mz/Adobe_R.html
-- https://sns-card.com/@p7601c998
-- https://crowdergulf.399202.com/67ea5wb0AxNzRkYTZmMwAQAKYozreYuPqM1HuI8wne95484mMwAQAKYozreYuPqM1ZmMwAQAKYozra
-- https://cersop.click/
+- https://bluewinggallery.com/tpy/google.html
+- https://serverluar.com/tyw09
+- https://rulmero-zavlori-kavdari.pages.dev/
+- https://yjuyz.biz/newref/4MBTk9
+- https://kavluko-zavmari-ruldori.pages.dev/
+- https://survey-question2td.swedencentral.cloudapp.azure.com/ch/ch_css_mkit/
+- https://tracking.swisspost.v6.rocks/
+- https://sp29ct-fenun-biz-ravti-kelro.pages.dev/
+- https://kie3ei-16.lulitagood544305gw10tr7g.workers.dev/
+- https://sjpwmqnaeq-20032241-mzghtu9-awbmci94x3.pages.dev/
+- https://sp29ct-korak-biz-nemvi-tulro.pages.dev/
+- https://termination-omniverse-0e0c.60390626.workers.dev/Credential_Authenticity_Assessment/
+- https://2636035-y82kxzkev-bbwqgpdl-flgchjpj.pages.dev/
+- https://8clcyrsl0-c4ebssd2uc-1h6pjy0yqm-xaihpjq.pages.dev/
+- https://post-ch.v6.rocks/

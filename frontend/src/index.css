@@ -1,9 +1,41 @@
 @import "tailwindcss";
 
+@theme {
+  --color-slate-950: #f8fafc;
+  --color-slate-900: #ffffff;
+  --color-slate-800: #e2e8f0;
+  --color-slate-700: #cbd5e1;
+  --color-slate-600: #cbd5e1;
+  --color-slate-500: #94a3b8;
+  --color-slate-400: #64748b;
+  --color-slate-300: #475569;
+  --color-slate-200: #334155;
+  --color-slate-100: #172033;
+
+  --color-emerald-500: #15803d;
+  --color-emerald-400: #166534;
+  --color-emerald-300: #15803d;
+
+  --color-amber-500: #d97706;
+  --color-amber-400: #b45309;
+  --color-amber-300: #b45309;
+  --color-amber-100: #78350f;
+
+  --color-red-500: #dc2626;
+  --color-red-400: #b91c1c;
+  --color-red-300: #b91c1c;
+  --color-red-200: #991b1b;
+  --color-red-100: #7f1d1d;
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
   @apply bg-slate-950 text-slate-100 antialiased;
+}
+
+header a:not([class*="bg-"]):hover {
+  color: #15803d;
 }

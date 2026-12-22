@@ -14,7 +14,7 @@ export default function Hero() {
       <div>
         <StatusBadge />
         <h1 className="mt-5 text-3xl font-bold leading-tight sm:text-5xl">
-          Never open a QR destination <span className="text-emerald-400">blindly</span>.
+          Scan QR codes. Check links. Decide safely. <span className="text-emerald-400">blindly</span>.
         </h1>
         <p className="mt-4 max-w-xl text-slate-300">
           QR Secure decodes a QR code on your device, checks the hidden link for phishing signals,
