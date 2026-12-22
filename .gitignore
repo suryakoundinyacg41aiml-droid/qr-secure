@@ -3,3 +3,11 @@ backend/data/feeds/*.txt
 !backend/data/feeds/demo_blocklist.txt
 
 backend/data/*.db*
+
+frontend/dist/
+node_modules/
+.venv/
+.env
+*.db
+backend/data/feeds/openphish.txt
+backend/data/feeds/urlhaus.txt
