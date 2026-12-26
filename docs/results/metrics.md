@@ -30,7 +30,7 @@ Samples evaluated: 685 (skipped as invalid: 0)
 
 ## Analysis time (per link, engine only)
 
-mean 0.07 ms · p50 0.05 ms · p95 0.06 ms · max 13.43 ms
+mean 0.08 ms · p50 0.05 ms · p95 0.06 ms · max 20.51 ms
 
 ## Signals raised
 
