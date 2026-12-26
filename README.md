@@ -154,10 +154,6 @@ Read these with care:
 
 Redirect following, sharing from other scanner apps, a machine learning classifier and a native Android app.
 
-## AI assistance
-
-AI tools were used to help plan, write and debug parts of this project.
-
 ## Author
 
 Surya Koundinya C, batch G41-AIML
