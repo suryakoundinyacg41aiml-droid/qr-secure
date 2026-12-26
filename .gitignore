@@ -19,3 +19,9 @@ __pycache__/
 __pycache__/
 *.pyc
 .pytest_cache/
+
+testdata/tranco.zip
+testdata/top-1m.csv
+
+testdata/tranco.zip
+testdata/top-1m.csv
