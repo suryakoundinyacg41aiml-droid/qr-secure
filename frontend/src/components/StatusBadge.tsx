@@ -9,6 +9,7 @@ const STYLES = {
 export default function StatusBadge() {
   const status = useBackendStatus()
   const s = STYLES[status]
+  if (status === 'online') return null
   return (
     <span
       role="status"

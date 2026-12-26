@@ -1,67 +1,58 @@
-import { useCallback, useState } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
-import { Camera, Upload } from 'lucide-react'
+import { useCallback, useEffect, useState } from 'react'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { Image as ImageIcon, X } from 'lucide-react'
 import CameraScanner from '../components/CameraScanner'
 import UploadPanel from '../components/UploadPanel'
 import { classifyContent } from '../lib/qr/classify'
 import { useScan, type ScanSource } from '../state/ScanContext'
 
 export default function ScanPage() {
-  const [params, setParams] = useSearchParams()
-  const mode = params.get('mode') === 'upload' ? 'upload' : 'camera'
-  const [cameraOn, setCameraOn] = useState(false)
+  const [params] = useSearchParams()
   const { startScan } = useScan()
   const navigate = useNavigate()
+  const upload = params.get('mode') === 'upload'
+  const [slow, setSlow] = useState(false)
+
+  useEffect(() => {
+    setSlow(false)
+    if (upload) return
+    const timer = window.setTimeout(() => setSlow(true), 12000)
+    return () => window.clearTimeout(timer)
+  }, [upload])
 
   const handleResult = useCallback(
     (raw: string, source: ScanSource) => {
-      startScan(classifyContent(raw), source)
-      navigate('/preview')
+      const next = classifyContent(raw)
+      startScan(next, source)
+      navigate(next.type === 'url' ? '/result' : '/preview')
     },
     [startScan, navigate],
   )
 
-  const tab = (active: boolean) =>
-    `flex flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold ${
-      active ? 'bg-emerald-500 text-slate-950' : 'text-slate-300 hover:bg-slate-800'
-    }`
+  if (upload) {
+    return (
+      <main className="mx-auto max-w-md px-4 py-10">
+        <h1 className="mb-4 text-xl font-bold">Upload a QR image</h1>
+        <UploadPanel onDecoded={(raw) => handleResult(raw, 'upload')} />
+        <Link to="/scan" className="mt-4 block text-center text-sm font-semibold text-emerald-500">Use camera instead</Link>
+      </main>
+    )
+  }
 
   return (
-    <main className="mx-auto max-w-xl px-4 py-8">
-      <h1 className="text-2xl font-bold">Scan a QR code</h1>
-      <p className="mt-1 text-sm text-slate-300">Nothing is opened automatically. You will review the link first.</p>
-
-      <div role="tablist" className="mt-6 flex gap-2 rounded-xl border border-slate-800 bg-slate-900 p-1">
-        <button role="tab" aria-selected={mode === 'camera'} className={tab(mode === 'camera')}
-          onClick={() => { setCameraOn(false); setParams({ mode: 'camera' }) }}>
-          <Camera className="h-4 w-4" aria-hidden="true" /> Camera
-        </button>
-        <button role="tab" aria-selected={mode === 'upload'} className={tab(mode === 'upload')}
-          onClick={() => { setCameraOn(false); setParams({ mode: 'upload' }) }}>
-          <Upload className="h-4 w-4" aria-hidden="true" /> Upload image
-        </button>
-      </div>
-
-      <div className="mt-6">
-        {mode === 'upload' ? (
-          <UploadPanel onDecoded={(raw) => handleResult(raw, 'upload')} />
-        ) : cameraOn ? (
-          <>
-            <CameraScanner onDetected={(raw) => handleResult(raw, 'camera')} />
-            <button type="button" onClick={() => setCameraOn(false)}
-              className="mt-4 w-full rounded-lg border border-slate-600 px-4 py-2 text-sm hover:bg-slate-800">
-              Stop camera
-            </button>
-          </>
-        ) : (
-          <button type="button" onClick={() => setCameraOn(true)}
-            className="w-full rounded-2xl border border-slate-700 bg-slate-900 p-10 text-center hover:border-emerald-500/60">
-            <Camera className="mx-auto h-10 w-10 text-emerald-400" aria-hidden="true" />
-            <span className="mt-3 block font-semibold">Start camera</span>
-            <span className="mt-1 block text-xs text-slate-400">Your browser will ask for camera permission.</span>
-          </button>
-        )}
-      </div>
+    <main className="fixed inset-0 z-30 bg-black">
+      <CameraScanner onDetected={(raw) => handleResult(raw, 'camera')} />
+      <Link to="/" aria-label="Close scanner" className="absolute left-3 top-3 rounded-full bg-black/60 p-3 text-white">
+        <X className="h-5 w-5" aria-hidden="true" />
+      </Link>
+      {slow && (
+        <p role="status" className="absolute inset-x-4 bottom-44 rounded-2xl bg-black/80 p-3 text-center text-sm text-white">
+          Not reading yet? Keep one QR code in the frame, add light and hold steady, or choose an image.
+        </p>
+      )}
+      <Link to="/scan?mode=upload" className="absolute bottom-8 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-white px-5 py-3 text-sm font-semibold text-black">
+        <ImageIcon className="h-5 w-5" aria-hidden="true" /> Choose image
+      </Link>
     </main>
   )
 }

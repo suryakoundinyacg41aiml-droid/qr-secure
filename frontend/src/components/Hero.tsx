@@ -13,7 +13,7 @@ export default function Hero() {
   return (
     <section id="top" className="mx-auto max-w-xl px-4 py-10 text-center">
       <StatusBadge />
-      <h1 className="mt-3 text-2xl font-bold sm:text-3xl">Scan QR codes. Check links. Decide safely.</h1>
+      <h1 className="mt-3 text-balance text-2xl font-bold sm:text-3xl">Scan QR codes. Check links. Decide safely.</h1>
 
       <Link to="/scan" aria-label="Open scanner" className="relative mx-auto mt-8 flex h-56 w-56 items-center justify-center">
         {CORNERS.map((c) => (

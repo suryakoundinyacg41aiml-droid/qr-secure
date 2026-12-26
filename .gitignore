@@ -11,3 +11,7 @@ node_modules/
 *.db
 backend/data/feeds/openphish.txt
 backend/data/feeds/urlhaus.txt
+
+.venv*/
+__pycache__/
+*.py[cod]

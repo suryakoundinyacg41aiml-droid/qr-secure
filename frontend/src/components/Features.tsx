@@ -5,7 +5,6 @@ const FEATURES = [
   { icon: Lock, title: 'Explainable results', text: 'Each verdict lists what passed, failed or could not be checked.' },
   { icon: EyeOff, title: 'Privacy-aware', text: 'QR images are decoded locally. No accounts or passwords.' },
   { icon: Smartphone, title: 'Works on any device', text: 'Responsive web app for phones, tablets and computers.' },
-  { icon: Server, title: 'Reusable API', text: 'The same backend can power a future Android app.' },
   { icon: History, title: 'Scan history', text: 'Optional history with a one-tap clear option.' },
 ]
 
